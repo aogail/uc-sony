@@ -1,0 +1,17 @@
+services:
+  uc-sony:
+    build: .
+    container_name: uc-sony
+    restart: unless-stopped
+    # Host networking: the driver serves the UC platform WebSocket on port 9095
+    # (driver.json) and uses SSDP/multicast for device discovery.
+    network_mode: host
+    environment:
+      UC_CONFIG_HOME: /config
+      # WebSocket port the driver serves the UC platform on (overrides driver.json).
+      UC_INTEGRATION_HTTP_PORT: "${UC_SONY_PORT:-9095}"
+    volumes:
+      - uc-sony-config:/config
+
+volumes:
+  uc-sony-config:
